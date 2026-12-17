@@ -19,17 +19,39 @@
 package org.jets3t.service.impl.rest;
 
 import org.xml.sax.Attributes;
+import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
 public class DefaultXmlHandler extends DefaultHandler {
 
     private StringBuilder currText = null;
 
-        public void startDocument() {}
+    private boolean rootElement = true;
+
+        /**
+         * @return
+         * the name of the root element this handler expects, or null to accept any root element.
+         * A document with a different root element is rejected with a {@link SAXException}.
+         */
+        protected String getExpectedRootElement() {
+            return null;
+        }
+
+        public void startDocument() {
+            rootElement = true;
+        }
 
         public void endDocument() {}
 
-        public void startElement(String uri, String name, String qName, Attributes attrs) {
+        public void startElement(String uri, String name, String qName, Attributes attrs) throws SAXException {
+            if (rootElement) {
+                rootElement = false;
+                final String expected = this.getExpectedRootElement();
+                if (expected != null && !expected.equals(name)) {
+                    throw new SAXException(String.format(
+                        "Unexpected root element %s in XML response document, expected %s", name, expected));
+                }
+            }
             this.currText = new StringBuilder();
             this.startElement(name, attrs);
         }

@@ -145,7 +145,7 @@ public class XmlResponsesSaxParser {
                 }
             }
             throw new ServiceException("Failed to parse XML document with handler "
-                + handler.getClass(), t);
+                + handler.getClass() + (t instanceof SAXException ? ". " + t.getMessage() : ""), t);
         }
     }
 
@@ -578,6 +578,11 @@ public class XmlResponsesSaxParser {
         }
 
         @Override
+        protected String getExpectedRootElement() {
+            return "ListBucketResult";
+        }
+
+        @Override
         public void startElement(String name) {
             if (name.equals("ListBucketResult")) {
                 objects = new ArrayList<StorageObject>();
@@ -587,7 +592,9 @@ public class XmlResponsesSaxParser {
                 currentObject.setBucketName(bucketName);
             } else if (name.equals("Owner")) {
                 currentOwner = newOwner();
-                currentObject.setOwner(currentOwner);
+                if (null != currentObject) {
+                    currentObject.setOwner(currentOwner);
+                }
             } else if (name.equals("CommonPrefixes")) {
                 insideCommonPrefixes = true;
             }
@@ -651,7 +658,9 @@ public class XmlResponsesSaxParser {
                 // contain Owner elements.
                 if (currentOwner == null) {
                     currentOwner = newOwner();
-                    currentObject.setOwner(currentOwner);
+                    if (null != currentObject) {
+                        currentObject.setOwner(currentOwner);
+                    }
                 }
 
                 currentOwner.setId(elementText);
@@ -699,6 +708,11 @@ public class XmlResponsesSaxParser {
          */
         public StorageOwner getOwner() {
             return bucketsOwner;
+        }
+
+        @Override
+        protected String getExpectedRootElement() {
+            return "ListAllMyBucketsResult";
         }
 
         @Override
@@ -1081,6 +1095,11 @@ public class XmlResponsesSaxParser {
 
         public long getRequestMaxKeys() {
             return requestMaxKeys;
+        }
+
+        @Override
+        protected String getExpectedRootElement() {
+            return "ListVersionsResult";
         }
 
         @Override
