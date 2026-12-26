@@ -61,9 +61,7 @@ import org.jets3t.service.utils.signedurl.SignedUrlHandler;
  * <p>
  * This service is designed to be run in non-blocking threads that therefore communicates
  * information about its progress by firing {@link ServiceEvent} events. It is the responsibility
- * of applications using this service to correctly handle these events - see the JetS3t application
- * {@link org.jets3t.apps.synchronize.Synchronize} for examples of how an application can use these
- * events.
+ * of applications using this service to correctly handle these events.
  * </p>
  * <p>
  * For cases where the full power, and complexity, of the event notification mechanism is not required

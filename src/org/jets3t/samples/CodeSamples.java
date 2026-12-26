@@ -381,8 +381,7 @@ public class CodeSamples {
         // graphical applications and uses an event-notification approach to communicate its results
         // rather than standard method calls. This means the service can provide progress reports to
         // an application during long-running operations. However, this approach makes the service
-        // complicated to use. See the code for the Cockpit application to see how this service is used
-        // to display progress updates.
+        // complicated to use.
 
         // The S3ServiceSimpleMulti is a service that wraps around S3ServiceMulti and provides a
         // simplified interface, so developers can take advantage of multi-threading without any extra work.

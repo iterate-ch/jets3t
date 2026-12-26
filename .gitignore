@@ -1,0 +1,17 @@
+# Maven build artifacts
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# macOS
+.DS_Store
+
+# Local test credentials, see configs/test.properties
+/test.properties

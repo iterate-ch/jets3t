@@ -56,7 +56,7 @@ limitations under the License.
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <keystore.file>${basedir}/applet/dev.keystore</keystore.file>
+        <keystore.file>${basedir}/keystore/dev.keystore</keystore.file>
         <keystore.storepass>devpass</keystore.storepass>
         <keystore.keypass>devpass</keystore.keypass>
         <keystore.alias>dev</keystore.alias>
@@ -83,9 +83,6 @@ limitations under the License.
                 <includes>
                     <include>mime.types</include>
                 </includes>
-            </resource>
-            <resource>
-                <directory>${basedir}/resources</directory>
             </resource>
         </resources>
         <testResources>
@@ -192,48 +189,6 @@ limitations under the License.
                 <version>3.7.0</version>
             </plugin>
             <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>appassembler-maven-plugin</artifactId>
-                <version>2.1.0</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>assemble</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <!-- set alternative assemble directory -->
-                    <assembleDirectory>${project.build.directory}/dist</assembleDirectory>
-                    <binFileExtensions>
-                        <unix>.sh</unix>
-                    </binFileExtensions>
-                    <platforms>
-                        <platform>windows</platform>
-                        <platform>unix</platform>
-                    </platforms>
-                    <programs>
-                        <program>
-                            <mainClass>org.jets3t.apps.uploader.Uploader</mainClass>
-                            <name>uploader</name>
-                        </program>
-                        <program>
-                            <mainClass>org.jets3t.apps.synchronize.Synchronize</mainClass>
-                            <name>synchronize</name>
-                        </program>
-                        <program>
-                            <mainClass>org.jets3t.apps.cockpitlite.CockpitLite</mainClass>
-                            <name>cockpitlite</name>
-                        </program>
-                        <program>
-                            <mainClass>org.jets3t.apps.cockpit.Cockpit</mainClass>
-                            <name>cockpit</name>
-                        </program>
-                    </programs>
-                </configuration>
-            </plugin>
-            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
                 <version>3.3.1</version>
@@ -310,12 +265,6 @@ limitations under the License.
             <artifactId>mx4j</artifactId>
             <version>3.0.2</version>
             <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>javax.servlet-api</artifactId>
-            <version>3.1.0</version>
-            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>javax.mail</groupId>

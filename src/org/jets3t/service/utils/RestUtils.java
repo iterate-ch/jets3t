@@ -18,7 +18,6 @@
  */
 package org.jets3t.service.utils;
 
-import org.apache.commons.httpclient.contrib.proxy.PluginProxyUtil;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.http.*;
@@ -60,7 +59,6 @@ import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.SSLContext;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
-import java.net.URL;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.text.ParseException;
@@ -389,7 +387,7 @@ public class RestUtils {
     }
 
     /**
-     * Initialises this service's HTTP proxy by auto-detecting the proxy settings.
+     * Does not configure a proxy, as auto-detection of proxy settings is no longer supported.
      */
     public static void initHttpProxy(HttpClientBuilder httpClientBuilder,
         Jets3tProperties jets3tProperties)
@@ -398,7 +396,7 @@ public class RestUtils {
     }
 
     /**
-     * Initialises this service's HTTP proxy by auto-detecting the proxy settings using the given endpoint.
+     * Does not configure a proxy, as auto-detection of proxy settings is no longer supported.
      */
     public static void initHttpProxy(HttpClientBuilder httpClientBuilder,
         Jets3tProperties jets3tProperties, String endpoint)
@@ -446,6 +444,7 @@ public class RestUtils {
     /**
      * @param httpClientBuilder
      * @param proxyAutodetect
+     * ignored, auto-detection of proxy settings is no longer supported
      * @param proxyHostAddress
      * @param proxyPort
      * @param proxyUser
@@ -467,6 +466,7 @@ public class RestUtils {
     /**
      * @param httpClientBuilder
      * @param proxyAutodetect
+     * ignored, auto-detection of proxy settings is no longer supported
      * @param proxyHostAddress
      * @param proxyPort
      * @param proxyUser
@@ -510,29 +510,6 @@ public class RestUtils {
                 CredentialsProvider credentialsProvider = new BasicCredentialsProvider();
                 credentialsProvider.setCredentials(authScope, credentials);
                 httpClientBuilder.setDefaultCredentialsProvider(credentialsProvider);
-            }
-        }
-        // If no explicit settings are available, try autodetecting proxies (unless autodetect is disabled)
-        else if (proxyAutodetect) {
-            // Try to detect any proxy settings from applet.
-            HttpHost proxyHost = null;
-            try {
-                proxyHost = PluginProxyUtil.detectProxy(
-                        new URL("http://" + endpoint));
-                if (proxyHost != null) {
-                    if (log.isInfoEnabled()) {
-                        log.info("Using Proxy: " + proxyHost.getHostName()
-                                + ":" + proxyHost.getPort());
-                    }
-                    HttpHost proxy = new HttpHost(
-                        proxyHost.getHostName(), proxyHost.getPort());
-                    DefaultProxyRoutePlanner routePlanner = new DefaultProxyRoutePlanner(proxy);
-                    httpClientBuilder.setRoutePlanner(routePlanner);
-                }
-            } catch (Throwable t) {
-                if (log.isDebugEnabled()) {
-                    log.debug("Unable to detect proxy configuration", t);
-                }
             }
         }
     }

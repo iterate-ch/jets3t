@@ -33,7 +33,7 @@ import org.jets3t.service.security.ProviderCredentials;
 import org.jets3t.service.utils.ServiceUtils;
 
 /**
- * Demonstrates how Cockpit stores Passphrase-based login credentials in S3.
+ * Demonstrates how to store Passphrase-based login credentials in S3.
  * <p>
  * <b><font color="red">WARNING</font></b>: Do not run this class until you have changed the
  * default values for passphrase and password in the code, or you risk making your real
